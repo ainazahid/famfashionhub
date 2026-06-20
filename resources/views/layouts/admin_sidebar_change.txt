@@ -1,0 +1,61 @@
+{{-- resources/views/layouts/admin.blade.php --}}
+{{-- ONLY CHANGE FROM ORIGINAL: Added Payouts link in sidebar "Commerce" section --}}
+{{-- Find the Commerce nav section and add the payouts link as shown below --}}
+
+{{--
+FIND THIS IN YOUR EXISTING layouts/admin.blade.php:
+
+        <a href="{{ url('/admin/orders') }}"
+           class="{{ request()->is('admin/orders*') ? 'active' : '' }}">
+            <i class="fas fa-shopping-bag"></i> Orders
+        </a>
+
+        <a href="{{ url('/admin/reports') }}"
+           class="{{ request()->is('admin/reports*') ? 'active' : '' }}">
+            <i class="fas fa-chart-bar"></i> Reports
+        </a>
+
+ADD AFTER THE ORDERS LINK (before Reports):
+
+        <a href="{{ url('/admin/payouts') }}"
+           class="{{ request()->is('admin/payouts*') ? 'active' : '' }}">
+            <i class="fas fa-money-bill-wave"></i> Payouts
+            @php $pendingCount = \App\Models\Order::where('payout_status','pending')->where('payment_status','paid')->count(); @endphp
+            @if($pendingCount > 0)
+                <span class="sidebar-badge">{{ $pendingCount }}</span>
+            @endif
+        </a>
+--}}
+
+{{--
+COMPLETE UPDATED sidebar-nav section (copy-paste this entire section):
+--}}
+
+{{-- NOTE: The full admin.blade.php is unchanged except for the nav addition above.
+     Since the existing file is very long (CSS + HTML), we only show the exact change needed.
+
+     FIND & ADD in your sidebar-nav section:
+
+        <div class="nav-label">Commerce</div>
+
+        <a href="{{ url('/admin/orders') }}"
+           class="{{ request()->is('admin/orders*') ? 'active' : '' }}">
+            <i class="fas fa-shopping-bag"></i> Orders
+        </a>
+
+        {{-- ▼▼▼ ADD THIS NEW LINK ▼▼▼ --}}
+        <a href="{{ url('/admin/payouts') }}"
+           class="{{ request()->is('admin/payouts*') ? 'active' : '' }}">
+            <i class="fas fa-money-bill-wave"></i> Payouts
+            @php $pendingPayoutCount = \App\Models\Order::where('payout_status','pending')->where('payment_status','paid')->count(); @endphp
+            @if($pendingPayoutCount > 0)
+                <span class="sidebar-badge">{{ $pendingPayoutCount }}</span>
+            @endif
+        </a>
+        {{-- ▲▲▲ END NEW LINK ▲▲▲ --}}
+
+        <a href="{{ url('/admin/reports') }}"
+           class="{{ request()->is('admin/reports*') ? 'active' : '' }}">
+            <i class="fas fa-chart-bar"></i> Reports
+        </a>
+--}}
